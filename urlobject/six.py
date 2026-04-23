@@ -73,8 +73,7 @@ def _add_doc(func, doc):
 
 def _import_module(name):
     """Import module, returning the module after the last dot."""
-    __import__(name)
-    return sys.modules[name]
+    pass
 
 
 class _LazyDescr(object):
@@ -102,7 +101,7 @@ class MovedModule(_LazyDescr):
             self.mod = old
 
     def _resolve(self):
-        return _import_module(self.mod)
+        pass
 
 
 class MovedAttribute(_LazyDescr):
@@ -126,8 +125,7 @@ class MovedAttribute(_LazyDescr):
             self.attr = old_attr
 
     def _resolve(self):
-        module = _import_module(self.mod)
-        return getattr(module, self.attr)
+        pass
 
 
 
@@ -193,18 +191,12 @@ moves = sys.modules[__name__ + ".moves"] = _MovedItems("moves")
 
 def add_move(move):
     """Add an item to six.moves."""
-    setattr(_MovedItems, move.name, move)
+    pass
 
 
 def remove_move(name):
     """Remove item from six.moves."""
-    try:
-        delattr(_MovedItems, name)
-    except AttributeError:
-        try:
-            del moves.__dict__[name]
-        except KeyError:
-            raise AttributeError("no such move, %r" % (name,))
+    pass
 
 
 if PY3:
@@ -233,7 +225,7 @@ try:
     advance_iterator = next
 except NameError:
     def advance_iterator(it):
-        return it.next()
+        pass
 next = advance_iterator
 
 
@@ -241,22 +233,22 @@ try:
     callable = callable
 except NameError:
     def callable(obj):
-        return any("__call__" in klass.__dict__ for klass in type(obj).__mro__)
+        pass
 
 
 if PY3:
     def get_unbound_function(unbound):
-        return unbound
+        pass
 
     Iterator = object
 else:
     def get_unbound_function(unbound):
-        return unbound.im_func
+        pass
 
     class Iterator(object):
 
         def next(self):
-            return type(self).__next__(self)
+            pass
 
     callable = callable
 _add_doc(get_unbound_function,
@@ -271,25 +263,25 @@ get_function_defaults = operator.attrgetter(_func_defaults)
 
 def iterkeys(d):
     """Return an iterator over the keys of a dictionary."""
-    return iter(getattr(d, _iterkeys)())
+    pass
 
 def itervalues(d):
     """Return an iterator over the values of a dictionary."""
-    return iter(getattr(d, _itervalues)())
+    pass
 
 def iteritems(d):
     """Return an iterator over the (key, value) pairs of a dictionary."""
-    return iter(getattr(d, _iteritems)())
+    pass
 
 
 if PY3:
     def b(s):
-        return s.encode("latin-1")
+        pass
     def u(s):
         return s
     if sys.version_info[1] <= 1:
         def int2byte(i):
-            return bytes((i,))
+            pass
     else:
         # This is about 2x faster than the implementation above on 3.2+
         int2byte = operator.methodcaller("to_bytes", 1, "big")
@@ -298,7 +290,7 @@ if PY3:
     BytesIO = io.BytesIO
 else:
     def b(s):
-        return s
+        pass
     def u(s):
         return unicode(s, "unicode_escape")
     int2byte = chr
@@ -314,9 +306,7 @@ if PY3:
 
 
     def reraise(tp, value, tb=None):
-        if value.__traceback__ is not tb:
-            raise value.with_traceback(tb)
-        raise value
+        pass
 
 
     print_ = getattr(builtins, "print")
@@ -391,4 +381,4 @@ _add_doc(reraise, """Reraise an exception.""")
 
 def with_metaclass(meta, base=object):
     """Create a base class with a metaclass."""
-    return meta("NewBase", (base,), {})
+    pass

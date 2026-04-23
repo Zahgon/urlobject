@@ -57,19 +57,7 @@ class URLObject(text_type):
         >>> print(URLObject.from_iri(u('https://\xe9xample.com/p\xe5th')))
         https://xn--xample-9ua.com/p%C3%A5th
         """
-        # This code approximates Section 3.1 of RFC 3987, using the option of
-        # encoding the netloc with IDNA.
-        split = urlparse.urlsplit(iri)
-        netloc = split.netloc.encode('idna').decode('ascii')
-        path = path_encode(split.path.encode('utf-8'), safe='/%;')
-        query = path_encode(split.query.encode('utf-8'), safe='=&%')
-        fragment = path_encode(split.fragment.encode('utf-8'), safe='%')
-        new_components = split._replace(netloc=netloc,
-                                        path=path,
-                                        query=query,
-                                        fragment=fragment,
-                                        )
-        return cls(urlparse.urlunsplit(new_components))
+        pass
 
     @property
     def scheme(self):
@@ -79,7 +67,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").scheme)
         http
         """
-        return urlparse.urlsplit(self).scheme
+        pass
 
     def with_scheme(self, scheme):
         """
@@ -90,7 +78,7 @@ class URLObject(text_type):
         >>> print(URLObject("//www.google.com").with_scheme("https"))
         https://www.google.com
         """
-        return self.__replace(scheme=scheme)
+        pass
 
     @property
     def netloc(self):
@@ -103,7 +91,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user:pass@www.google.com").netloc)
         user:pass@www.google.com
         """
-        return Netloc(urlparse.urlsplit(self).netloc)
+        pass
 
     def with_netloc(self, netloc):
         """
@@ -112,7 +100,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c").with_netloc("www.amazon.com"))
         http://www.amazon.com/a/b/c
         """
-        return self.__replace(netloc=netloc)
+        pass
 
     @property
     def username(self):
@@ -124,7 +112,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").username)
         None
         """
-        return self.netloc.username
+        pass
 
     def with_username(self, username):
         """
@@ -133,7 +121,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user@www.google.com").with_username("user2"))
         http://user2@www.google.com
         """
-        return self.with_netloc(self.netloc.with_username(username))
+        pass
 
     def without_username(self):
         """
@@ -142,7 +130,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user@www.google.com/").without_username())
         http://www.google.com/
         """
-        return self.with_netloc(self.netloc.without_username())
+        pass
 
     @property
     def password(self):
@@ -154,7 +142,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user@www.google.com").password)
         None
         """
-        return self.netloc.password
+        pass
 
     def with_password(self, password):
         """
@@ -163,7 +151,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user:somepassword@www.google.com").with_password("passwd"))
         http://user:passwd@www.google.com
         """
-        return self.with_netloc(self.netloc.with_password(password))
+        pass
 
     def without_password(self):
         """
@@ -172,7 +160,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user:pwd@www.google.com").without_password())
         http://user@www.google.com
         """
-        return self.with_netloc(self.netloc.without_password())
+        pass
 
     @property
     def hostname(self):
@@ -182,7 +170,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").hostname)
         www.google.com
         """
-        return self.netloc.hostname
+        pass
 
     def with_hostname(self, hostname):
         """
@@ -191,7 +179,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c").with_hostname("cdn.amazon.com"))
         http://cdn.amazon.com/a/b/c
         """
-        return self.with_netloc(self.netloc.with_hostname(hostname))
+        pass
 
     @property
     def port(self):
@@ -203,7 +191,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").port)
         None
         """
-        return self.netloc.port
+        pass
 
     def with_port(self, port):
         """
@@ -212,7 +200,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c").with_port(8080))
         http://www.google.com:8080/a/b/c
         """
-        return self.with_netloc(self.netloc.with_port(port))
+        pass
 
     def without_port(self):
         """
@@ -221,7 +209,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com:8080/a/b/c").without_port())
         http://www.google.com/a/b/c
         """
-        return self.with_netloc(self.netloc.without_port())
+        pass
 
     @property
     def auth(self):
@@ -235,7 +223,7 @@ class URLObject(text_type):
         >>> URLObject("http://www.google.com").auth
         (None, None)
         """
-        return self.netloc.auth
+        pass
 
     def with_auth(self, *auth):
         """
@@ -250,7 +238,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").with_auth("user"))
         http://user@www.google.com
         """
-        return self.with_netloc(self.netloc.with_auth(*auth))
+        pass
 
     def without_auth(self):
         """
@@ -259,7 +247,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://user:password@www.google.com/a/b/c").without_auth())
         http://www.google.com/a/b/c
         """
-        return self.with_netloc(self.netloc.without_auth())
+        pass
 
     @property
     def default_port(self):
@@ -281,10 +269,7 @@ class URLObject(text_type):
         >>> URLObject("http://www.google.com:126").default_port
         126
         """
-        port = urlparse.urlsplit(self).port
-        if port is not None:
-            return port
-        return DEFAULT_PORTS.get(self.scheme)
+        pass
 
     @property
     def path(self):
@@ -296,7 +281,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").path)
         <BLANKLINE>
         """
-        return URLPath(urlparse.urlsplit(self).path)
+        pass
 
     def with_path(self, path):
         """
@@ -305,7 +290,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c").with_path("c/b/a"))
         http://www.google.com/c/b/a
         """
-        return self.__replace(path=path)
+        pass
 
     @property
     def root(self):
@@ -317,7 +302,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c").root)
         http://www.google.com/
         """
-        return self.with_path('/')
+        pass
 
     @property
     def parent(self):
@@ -329,7 +314,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/").parent)
         http://www.google.com/a/
         """
-        return self.with_path(self.path.parent)
+        pass
 
     @property
     def is_leaf(self):
@@ -347,21 +332,21 @@ class URLObject(text_type):
         >>> URLObject('http://www.google.com').is_leaf
         False
         """
-        return self.path.is_leaf
+        pass
 
     def add_path_segment(self, segment):
         """
         >>> print(URLObject("http://www.google.com").add_path_segment("a"))
         http://www.google.com/a
         """
-        return self.with_path(self.path.add_segment(segment))
+        pass
 
     def add_path(self, partial_path):
         """
         >>> print(URLObject("http://www.google.com").add_path("a/b/c"))
         http://www.google.com/a/b/c
         """
-        return self.with_path(self.path.add(partial_path))
+        pass
 
     @property
     def query(self):
@@ -373,7 +358,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b").query)
         a=b
         """
-        return QueryString(urlparse.urlsplit(self).query)
+        pass
 
     def with_query(self, query):
         """
@@ -382,7 +367,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").with_query("a=b"))
         http://www.google.com?a=b
         """
-        return self.__replace(query=query)
+        pass
 
     def without_query(self):
         """
@@ -391,7 +376,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b&c=d").without_query())
         http://www.google.com
         """
-        return self.__replace(query='')
+        pass
 
     @property
     def query_list(self):
@@ -404,7 +389,7 @@ class URLObject(text_type):
         >>> URLObject("http://www.google.com?a=b&c=d").query_list
         [('a', 'b'), ('c', 'd')]
         """
-        return self.query.list
+        pass
 
     @property
     def query_dict(self):
@@ -419,7 +404,7 @@ class URLObject(text_type):
         >>> dictsort(URLObject("http://www.google.com?a=b&a=c").query_dict)
         {'a': 'c'}
         """
-        return self.query.dict
+        pass
 
     @property
     def query_multi_dict(self):
@@ -434,7 +419,7 @@ class URLObject(text_type):
         >>> dictsort(URLObject("http://www.google.com?a=b&a=c").query_multi_dict)
         {'a': ['b', 'c']}
         """
-        return self.query.multi_dict
+        pass
 
     def add_query_param(self, name, value):
         """
@@ -447,7 +432,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").add_query_param("a", "b").add_query_param("a", "c"))
         http://www.google.com?a=b&a=c
         """
-        return self.with_query(self.query.add_param(name, value))
+        pass
 
     def add_query_params(self, *args, **kwargs):
         """
@@ -461,7 +446,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com").add_query_params(a="b"))
         http://www.google.com?a=b
         """
-        return self.with_query(self.query.add_params(*args, **kwargs))
+        pass
 
     def set_query_param(self, name, value):
         """
@@ -470,7 +455,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b&c=d").set_query_param("a", "z"))
         http://www.google.com?c=d&a=z
         """
-        return self.with_query(self.query.set_param(name, value))
+        pass
 
     def set_query_params(self, *args, **kwargs):
         """
@@ -484,7 +469,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b").set_query_params(a="z"))
         http://www.google.com?a=z
         """
-        return self.with_query(self.query.set_params(*args, **kwargs))
+        pass
 
     def del_query_param(self, name):
         """
@@ -493,7 +478,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b&c=d&c=e").del_query_param("c"))
         http://www.google.com?a=b
         """
-        return self.with_query(self.query.del_param(name))
+        pass
 
     def del_query_params(self, params):
         """
@@ -502,7 +487,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b&c=d&d=e").del_query_params(["c", "d"]))
         http://www.google.com?a=b
         """
-        return self.with_query(self.query.del_params(params))
+        pass
 
     def del_query_param_value(self, name, value):
         """
@@ -512,7 +497,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com?a=b&a=c&a=d").del_query_param_value("a", "c"))
         http://www.google.com?a=b&a=d
         """
-        return self.with_query(self.query.del_param_value(name, value))
+        pass
 
     @property
     def fragment(self):
@@ -522,7 +507,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c#fragment").fragment)
         fragment
         """
-        return path_decode(urlparse.urlsplit(self).fragment)
+        pass
 
     def with_fragment(self, fragment):
         """
@@ -531,7 +516,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c#fragment").with_fragment("new_fragment"))
         http://www.google.com/a/b/c#new_fragment
         """
-        return self.__replace(fragment=path_encode(fragment))
+        pass
 
     def without_fragment(self):
         """
@@ -540,7 +525,7 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c#fragment").without_fragment())
         http://www.google.com/a/b/c
         """
-        return self.__replace(fragment='')
+        pass
 
     def relative(self, other):
         """
@@ -554,27 +539,8 @@ class URLObject(text_type):
         >>> print(URLObject("http://www.google.com/a/b/c/").relative("../d/e/f"))
         http://www.google.com/a/b/d/e/f
         """
-        # Relative URL resolution involves cascading through the properties
-        # from left to right, replacing
-        other = type(self)(other)
-        if other.scheme:
-            return other
-        elif other.netloc:
-            return other.with_scheme(self.scheme)
-        elif other.path:
-            return other.with_scheme(self.scheme).with_netloc(self.netloc) \
-                    .with_path(self.path.relative(other.path))
-        elif other.query:
-            return other.with_scheme(self.scheme).with_netloc(self.netloc) \
-                    .with_path(self.path)
-        elif other.fragment:
-            return other.with_scheme(self.scheme).with_netloc(self.netloc) \
-                    .with_path(self.path).with_query(self.query)
-        # Empty string just removes fragment; it's treated as a path meaning
-        # 'the current location'.
-        return self.without_fragment()
+        pass
 
     def __replace(self, **replace):
         """Replace a field in the ``urlparse.SplitResult`` for this URL."""
-        return type(self)(urlparse.urlunsplit(
-            urlparse.urlsplit(self)._replace(**replace)))
+        pass

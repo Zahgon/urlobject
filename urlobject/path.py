@@ -25,13 +25,7 @@ class URLPath(text_type):
     @classmethod
     def join_segments(cls, segments, absolute=True):
         """Create a :class:`URLPath` from an iterable of segments."""
-        if absolute:
-            path = cls('/')
-        else:
-            path = cls('')
-        for segment in segments:
-            path = path.add_segment(segment)
-        return path
+        pass
 
     @property
     def segments(self):
@@ -47,10 +41,7 @@ class URLPath(text_type):
             >>> URLPath('/a%20b/c%20d/').segments
             ('a b', 'c d', '')
         """
-        segments = tuple(map(path_decode, self.split('/')))
-        if segments[0] == '':
-            return segments[1:]
-        return segments
+        pass
 
     @property
     def parent(self):
@@ -62,9 +53,7 @@ class URLPath(text_type):
             >>> URLPath('/foo/bar/').parent
             URLPath('/foo/')
         """
-        if self.is_leaf:
-            return self.relative('.')
-        return self.relative('..')
+        pass
 
     @property
     def is_leaf(self):
@@ -76,7 +65,7 @@ class URLPath(text_type):
             >>> URLPath('/a/b/').is_leaf
             False
         """
-        return self and self.segments[-1] != '' or False
+        pass
 
     @property
     def is_relative(self):
@@ -88,7 +77,7 @@ class URLPath(text_type):
             >>> URLPath('/a/b/c').is_relative
             False
         """
-        return self[0] != '/'
+        pass
 
     @property
     def is_absolute(self):
@@ -100,7 +89,7 @@ class URLPath(text_type):
             >>> URLPath('/a/b/c').is_absolute
             True
         """
-        return self[0] == '/'
+        pass
 
     def relative(self, rel_path):
         """
@@ -113,7 +102,7 @@ class URLPath(text_type):
             >>> URLPath('/a/b/c').relative('../d')
             URLPath('/a/d')
         """
-        return type(self)(urlparse.urljoin(self, rel_path))
+        pass
 
     def add_segment(self, segment):
         """
@@ -127,7 +116,7 @@ class URLPath(text_type):
             >>> URLPath('/a/b/').add_segment('dé/f')
             URLPath('/a/b/d%C3%A9%2Ff')
         """
-        return type(self)(posixpath.join(self, path_encode(segment)))
+        pass
 
     def add(self, path):
         """
@@ -140,37 +129,27 @@ class URLPath(text_type):
             >>> URLPath('/a/b/').add('dé/f/g')
             URLPath('/a/b/d%C3%A9/f/g')
         """
-        return type(self)(posixpath.join(self, path_encode(path, safe='/')))
+        pass
 
 
 def _path_encode_py2(s, safe=''):
     """Quote unicode or str using path rules."""
-    if isinstance(s, unicode):
-        s = s.encode('utf-8')
-    if isinstance(safe, unicode):
-        safe = safe.encode('utf-8')
-    return urllib.quote(s, safe=safe).decode('utf-8')
+    pass
 
 
 def _path_encode_py3(s, safe=''):
     """Quote str or bytes using path rules."""
-    # s can be bytes or unicode, urllib.parse.quote() assumes
-    # utf-8 if encoding is necessary.
-    return urlparse.quote(s, safe=safe)
+    pass
 
 
 def _path_decode_py2(s):
     """Unquote unicode or str using path rules."""
-    if isinstance(s, unicode):
-        s = s.encode('utf-8')
-    return urllib.unquote(s).decode('utf-8')
+    pass
 
 
 def _path_decode_py3(s):
     """Unquote str or bytes using path rules."""
-    if isinstance(s, bytes):
-        s = s.decode('utf-8')
-    return urlparse.unquote(s)
+    pass
 
 
 if hasattr(urllib, 'quote'):
